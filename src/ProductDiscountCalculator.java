@@ -1,8 +1,8 @@
 // Product Discount Calculator
-// 🔍 Objective:
+// Objective:
 // Build a system that calculates discounted prices for a list of products using Java multithreading and stream processing for better performance and clean data handling.
 
-// 📦 Real-World Use Case:
+// Real-World Use Case:
 // Imagine an e-commerce platform during a flash sale. Thousands of products need real-time discount calculation. Doing this sequentially will slow down the system. This scenario demonstrates how we can:
 
 // Speed up the discounting process using multithreading (ExecutorService).
