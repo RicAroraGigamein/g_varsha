@@ -189,3 +189,62 @@ Can you modify a final object? Explain with a mutable list example.
 Why can’t you override a final method? What’s the compiler error message?
 
 Give a real-world use case for making a final utility class in Java.
+
+
+
+
+
+1. Collections & Data Structures
+
+        ArrayList vs LinkedList – In which real-world scenarios would you prefer LinkedList over ArrayList?
+        How would you design a cache using HashMap and LinkedList (LRU Cache)?
+        What’s the difference between HashMap, HashTable, and ConcurrentHashMap?
+        If you have a list of employees with duplicate IDs, how would you remove duplicates efficiently?
+        When would you use a Set over a List? Give a real-world scenario.
+        Why is HashMap not thread-safe? How does ConcurrentHashMap solve this problem internally?
+        What’s the difference between HashSet, LinkedHashSet, and TreeSet in terms of ordering, performance, and use cases?
+        How does ArrayList grow internally when more elements are added than its capacity?
+        Why must you override both equals() and hashCode() when storing objects in HashSet or HashMap?
+        Can HashMap have null as a key? What about Hashtable? Why?
+
+2. OOP Concepts
+        Design a Library Management System with classes like Book, Member, Librarian, applying encapsulation and inheritance.
+        How does method overloading differ from method overriding? Give practical examples.
+        Why is interface preferred over abstract class in some cases?
+        Explain a real-life scenario where polymorphism reduces code complexity.
+        How do you handle custom exceptions in an application? For example, when a bank withdrawal exceeds balance.
+
+3. Encapsulation
+        How does encapsulation improve security and flexibility in large enterprise applications?
+        What is the difference between encapsulation and abstraction in Java? Can one exist without the other?
+        If encapsulation hides data, how do frameworks like Spring or Hibernate still access private fields?
+
+4. Inheritance & Polymorphism
+        Why is multiple inheritance not allowed in Java? How do interfaces solve this limitation?
+        What happens internally when a parent reference points to a child object (Parent p = new Child();)?
+        Difference between method overloading and method overriding in terms of compile-time vs. runtime polymorphism.
+        What happens if you override a method in the child class and throw a broader checked exception than the parent method?
+
+5. Interfaces & Abstract Classes
+        When should you prefer an abstract class over an interface in real-world design?
+        Can an interface have a constructor? Why or why not?
+        How do default and static methods in interfaces (Java 8+) change the traditional role of interfaces?
+
+5. Exception Handling
+        Difference between checked and unchecked exceptions, with examples of when you’d use each.
+        Why is it not recommended to catch Exception or Throwable in code?
+        What is the difference between throw and throws keywords?
+        Can a finally block be skipped? Under what conditions?
+        Why should we avoid using exceptions for control flow in Java?
+
+ Streams & Lambda
+        You have a list of transactions – filter only the ones above $10,000, sort by date, and get the top 5. How would you do this using Streams?
+        Convert a list of employee names into uppercase, remove duplicates, and sort them alphabetically using streams.
+        How would you use parallelStream() in a scenario like processing millions of log files?
+        What’s the difference between map() and flatMap() in streams? Give a practical example.
+        How would you count how many times each word appears in a large text using streams?
+        What’s the difference between map(), flatMap(), and filter() in Java Streams?
+        How does short-circuiting work in streams (anyMatch, allMatch, noneMatch)?
+        Difference between sequential streams and parallel streams in terms of internal working.
+        Why are Java Streams considered lazy? Explain with an example.
+        How does reduce() work internally, and what is the role of identity, accumulator, and combiner in parallel streams?
