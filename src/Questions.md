@@ -248,3 +248,49 @@ Give a real-world use case for making a final utility class in Java.
         Difference between sequential streams and parallel streams in terms of internal working.
         Why are Java Streams considered lazy? Explain with an example.
         How does reduce() work internally, and what is the role of identity, accumulator, and combiner in parallel streams?
+
+
+
+
+
+
+
+### FAANG-Style Deep Java Interview Questions
+
+Collections & Data Structures
+        1) How does ArrayList grow internally when more elements are added than its capacity?
+        2) What is the difference between HashMap and ConcurrentHashMap in terms of thread-safety and performance?
+        3) Why does HashMap use power-of-two resizing for capacity, and how does it help in reducing collisions?
+        4) In Java, what is the difference between HashSet and TreeSet, and when would you prefer one over the other in real applications?
+
+Streams & Functional Programming
+       1) Explain the difference between intermediate and terminal operations in Java Streams with examples.
+       2) Why are streams considered lazy in Java? What are the benefits and drawbacks of this approach?
+       3) Compare reduce() and collect() in Streams. When would you use one over the other?
+       4) What are the differences between parallelStream() and stream() in terms of execution, thread-safety, and performance bottlenecks?
+
+Multithreading & Concurrency
+        1) Difference between creating a thread using Thread class vs Runnable vs Callable. Which one should be preferred and why?
+        2) What is ExecutorService and how does it simplify thread management compared to manually starting threads?
+        3) How does Future differ from CompletableFuture in asynchronous programming?
+        4) Explain the concept of thread-safety with a practical example of a BankAccount system.
+        5) What is the difference between synchronized blocks and using ReentrantLock? When should each be used?
+        6) Explain deadlock, livelock, and starvation with real-world scenarios.
+
+OOP, Inheritance, Polymorphism
+        1) How does method overloading differ from method overriding in terms of compile-time vs runtime polymorphism?
+        2) In the context of the Liskov Substitution Principle, when would inheritance break OOP design?
+        3) Why is composition often preferred over inheritance in real-world applications? Give a scenario.
+        4) How does final, finally, and finalize() differ in Java?
+
+Memory & Performance
+        1) Explain how Java’s Garbage Collector works internally. What are the differences between Young Generation, Old Generation, and PermGen/Metaspace?
+        2) If a program uses too many streams with map and filter, what performance issue might arise? How can you optimize it?
+        3) How do you handle OutOfMemoryError in a Java program in production?
+
+Advanced Concurrency
+        1) What is the ForkJoinPool, and how does it differ from a traditional thread pool (ExecutorService)?
+        2) How does the Work-Stealing Algorithm in Java concurrency improve performance for parallel tasks?
+        3)Explain volatile keyword in multithreading. How is it different from synchronized?
+
+
