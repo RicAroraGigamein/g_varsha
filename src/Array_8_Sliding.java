@@ -125,47 +125,122 @@
 
 
 // another tird way
-import java.util.*;
+// import java.util.*;
 
-public class Array_8_Sliding {
+// public class Array_8_Sliding {
     
-    public static void firstNegativeInWindow(int[] arr, int k) {
-        int n = arr.length;
-        Deque<Integer> dq = new LinkedList<>(); // store indexes of negative numbers
+//     public static void firstNegativeInWindow(int[] arr, int k) {
+//         int n = arr.length;
+//         Deque<Integer> dq = new LinkedList<>(); // store indexes of negative numbers
 
-        // Process first window
-        for (int i = 0; i < k; i++) {
-            if (arr[i] < 0) {
-                dq.addLast(i);
-            }
+//         // Process first window
+//         for (int i = 0; i < k; i++) {
+//             if (arr[i] < 0) {
+//                 dq.addLast(i);
+//             }
+//         }
+
+//         // Process the rest of the array
+//         for (int i = k; i <= n; i++) {
+//             // Print answer for the previous window
+//             if (!dq.isEmpty()) {
+//                 System.out.print(arr[dq.peek()] + " ");
+//             } else {
+//                 System.out.print(0 + " ");
+//             }
+
+//             // Remove elements that are out of this window
+//             while (!dq.isEmpty() && dq.peek() <= i - k) {
+//                 dq.pollFirst();
+//             }
+
+//             // Add current element (only if within bounds)
+//             if (i < n && arr[i] < 0) {
+//                 dq.addLast(i);
+//             }
+//         }
+//     }
+
+//     public static void main(String[] args) {
+//         int[] arr = {12, -1, -7, 8, -15, 30, 16, 28};
+//         int k = 3;
+
+//         System.out.print("Output: ");
+//         firstNegativeInWindow(arr, k);
+//     }
+// }
+
+// Longest substring without repeating characters
+
+// Input: "abcabcbb"
+
+// Output: 3 → "abc".
+
+// import java.util.*;
+
+// public class LongestSubstringNoRepeat {
+
+//     public static int lengthOfLongestSubstring(String s) {
+//         int n = s.length();
+//         Set<Character> set = new HashSet<>();
+//         int left = 0, maxLen = 0;
+
+//         for (int right = 0; right < n; right++) {
+//             // If duplicate, shrink from left
+//             while (set.contains(s.charAt(right))) {
+//                 set.remove(s.charAt(left));
+//                 left++;
+//             }
+//             // Add current character
+//             set.add(s.charAt(right));
+//             // Update max length
+//             maxLen = Math.max(maxLen, right - left + 1);
+//         }
+
+//         return maxLen;
+//     }
+
+//     public static void main(String[] args) {
+//         String input = "abcabcbb";
+//         int result = lengthOfLongestSubstring(input);
+//         System.out.println("Longest substring without repeating characters length: " + result);
+//     }
+// }
+
+
+//  brute force approach for above
+public class Array_8_Sliding {
+
+    public static int lengthOfLongestSubstring(String s) {
+        int n = s.length();
+        int[] lastSeen = new int[256]; // store last seen index of each char
+        for (int i = 0; i < 256; i++) {
+            lastSeen[i] = -1; // initialize as not seen
         }
 
-        // Process the rest of the array
-        for (int i = k; i <= n; i++) {
-            // Print answer for the previous window
-            if (!dq.isEmpty()) {
-                System.out.print(arr[dq.peek()] + " ");
-            } else {
-                System.out.print(0 + " ");
+        int left = 0, maxLen = 0;
+
+        for (int right = 0; right < n; right++) {
+            char c = s.charAt(right);
+
+            // If this char was seen in current window → move left
+            if (lastSeen[c] >= left) {
+                left = lastSeen[c] + 1;
             }
 
-            // Remove elements that are out of this window
-            while (!dq.isEmpty() && dq.peek() <= i - k) {
-                dq.pollFirst();
-            }
+            // Update last seen index
+            lastSeen[c] = right;
 
-            // Add current element (only if within bounds)
-            if (i < n && arr[i] < 0) {
-                dq.addLast(i);
-            }
+            // Update max length
+            maxLen = Math.max(maxLen, right - left + 1);
         }
+
+        return maxLen;
     }
 
     public static void main(String[] args) {
-        int[] arr = {12, -1, -7, 8, -15, 30, 16, 28};
-        int k = 3;
-
-        System.out.print("Output: ");
-        firstNegativeInWindow(arr, k);
+        String input = "abcabcbb";
+        int result = lengthOfLongestSubstring(input);
+        System.out.println("Longest substring without repeating characters length: " + result);
     }
 }
