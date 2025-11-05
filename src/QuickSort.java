@@ -159,7 +159,7 @@ public class QuickSort {
 
     // Function to perform quicksort
     public static void quickSort(int[] arr, int low, int high) {
-       7
+       
             // Partition the array and get pivot index
             int pivotIndex = partition(arr, low, high);
 
