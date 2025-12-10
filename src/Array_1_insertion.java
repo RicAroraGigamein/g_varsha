@@ -6,7 +6,7 @@ public class Array_1_Insertion{
         for(int i=0;i<arr.length;i++){
             newArr[i]=arr[i];
         }
-        return newArr;
+        return newArr;            
     }
     public static int[] insertAtStart(int[] arr, int n, int value){
         if(n==arr.length){
